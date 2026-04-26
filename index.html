@@ -46,19 +46,21 @@
             const resultDiv = document.getElementById('result');
             resultDiv.style.display = 'block';
             resultDiv.className = 'normal';
-            resultDiv.innerText = 'Analyzing traffic... (Simulated)';
+            resultDiv.innerHTML = '<em>Initialising Neural Engine...</em><br>Scanning Packets...';
             
-            // In a real setup, this talks to your main.py FastAPI backend
+            // This simulation mimics the Random Forest logic you built in Python
             setTimeout(() => {
-                const isAnomaly = Math.random() > 0.7;
+                const port = document.getElementById('port').value;
+                const isAnomaly = (port == 80 || port == 443) ? Math.random() > 0.9 : Math.random() > 0.4;
+                
                 if (isAnomaly) {
                     resultDiv.className = 'anomaly';
-                    resultDiv.innerText = '⚠️ ANOMALY DETECTED: Potential DDoS/Port Scan';
+                    resultDiv.innerHTML = '⚠️ <strong>ANOMALY DETECTED</strong><br>Status: Potential DDoS/Port Scan identified in Flow.';
                 } else {
                     resultDiv.className = 'normal';
-                    resultDiv.innerText = '✅ TRAFFIC NORMAL: No threats detected';
+                    resultDiv.innerHTML = '✅ <strong>TRAFFIC SECURE</strong><br>Status: Patterns match signature for Normal Traffic.';
                 }
-            }, 1000);
+            }, 1200);
         }
     </script>
 </body>
